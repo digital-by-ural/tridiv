@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Админ-панель — школа Тридевятого</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0D0C0A;--pn:#171512;--ln:rgba(243,238,228,.14);--tx:#F3EEE4;--mut:#A39D90;--gold:#F7B32B}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:400 15px/1.5 Manrope,system-ui,sans-serif}
+a{color:inherit}.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px 20px;background:rgba(13,12,10,.96);border-bottom:1px solid var(--ln)}
+.top .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#st{font-size:13px;color:var(--mut);max-width:420px}
+.wrap{max-width:1000px;margin:auto;padding:0 20px 80px}
+#tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+button,.btn{font:600 13px Manrope,sans-serif;border:1px solid var(--ln);background:none;color:var(--tx);border-radius:6px;padding:.65rem 1rem;min-height:40px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{border-color:var(--gold);color:var(--gold)}
+button.on{background:var(--gold);color:#0D0C0A;border-color:var(--gold)}
+button.pri{background:var(--gold);color:#0D0C0A;border-color:var(--gold)}button.pri:hover{background:#ffc552;color:#0D0C0A}
+button.danger{color:#ff8a7a}button.danger:hover{border-color:#ff8a7a;color:#ff8a7a}
+.box{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:18px;margin-bottom:16px}
+.box h3{margin:0;font-size:17px}.bh{display:flex;gap:12px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.bh h3{flex:1;min-width:140px}
+.hint{color:var(--mut);font-size:13px;margin:6px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
+.f{display:grid;gap:4px;font-size:12px;color:var(--mut)}.f.w{grid-column:1/-1}
+input,select,textarea{width:100%;background:#0D0C0A;border:1px solid var(--ln);border-radius:6px;padding:.65rem .8rem;color:var(--tx);font:400 14px Manrope,sans-serif}
+textarea{resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.chk{display:flex;gap:8px;align-items:center;margin:0 0 12px;font-size:14px}.chk input{width:auto}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+code{background:#0D0C0A;border:1px solid var(--ln);border-radius:4px;padding:1px 6px;font-size:12px}
+ol li{margin-bottom:6px}
+.imgf{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.thumb{background:#0D0C0A;border:1px dashed var(--ln);border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:12px;flex:none}
+.thumb.face{width:96px;height:96px}.thumb.wide{width:160px;height:90px}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.imga{display:grid;gap:8px;flex:1;min-width:200px}.imga .r{display:flex;gap:8px;flex-wrap:wrap}.imga small{color:var(--mut);font-size:12px}
+@media(max-width:700px){.grid,.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><b>Админ-панель школы «Тридевятое»</b><div class="acts"><span id="st"></span><a class="btn" href="index.html">К сайту</a><button class="pri" id="dl">Скачать пакет для публикации</button></div></div>
+<div class="wrap"><div id="tabs"></div><div id="app"></div></div>
+<input type="file" id="imp" accept="application/json,.json" hidden>
+<input type="file" id="imgin" accept="image/*" hidden>
+<script>
+const KEY='tridevjatoe_school_preview';
+const DEF={"version": 2, "cats": [{"k": "post", "n": "Постпродакшн и VFX"}, {"k": "film", "n": "Кинопроизводство"}, {"k": "art", "n": "Арт и нейросети"}], "tabs": {"about": "О курсе", "week": "Ближайшие курсы"}, "teachers": [{"id": "olesya", "name": "Олеся Орзунова", "role": "художник", "bio": "", "photo": "", "socials": {"tg": "", "vk": "", "yt": "", "site": ""}}, {"id": "kissel", "name": "Анна Киссель", "role": "прозаик и драматург", "bio": "Журналист по образованию, много лет работала на телевидении, в кино — как продюсер и редактор.\nАвтор рассказов, публиковавшихся в журналах «Юность» и «Урал», а также в альманахах современной прозы, в том числе в сборнике Литературного института им. А. М. Горького. Её пьесы шли на IV Международном фестивале коротких пьес «Stories» в Санкт-Петербурге и входили в шорт-лист конкурса «Время драмы».\nУчастник мастерских АСПИР и резидент литературной резиденции в Переделкине, финалист конкурсов сценаристов «Потенциал» и «1/6 FEST».", "photo": "assets/teachers/kissel.jpg", "socials": {"tg": "", "vk": "", "yt": "", "site": ""}}, {"id": "denis", "name": "Денис Алатарцев", "role": "руководитель студии «Тридевятое», режиссёр монтажа, колорист и супервайзер", "bio": "Руководитель студии визуальных эффектов «Тридевятое». Режиссёр монтажа, колорист и супервайзер с более чем 20-летним опытом, включая работу над голливудскими проектами.\nСреди проектов с участием студии — «Финист. Первый богатырь», «Соловей против Муромца», «Александр I», «Мама будет против», «Кресент-Сити», «Не очередное церковное кино».", "photo": "assets/teachers/denis.jpg", "socials": {"tg": "", "vk": "", "yt": "", "site": ""}}, {"id": "anatoly", "name": "Анатолий Веретенников", "role": "специалист по ИИ", "bio": "Специалист по ИИ, экс-руководитель отдела экранных технологий Свердловской киностудии и кафедры информатики и дизайна УАСК.\nСнимал международные проекты в России, США, Китае, Индии и Канаде (в том числе при поддержке Минкультуры РФ), работал с крупными промышленными и технологическими компаниями.", "photo": "assets/teachers/veretennikov.jpg", "socials": {"tg": "", "vk": "", "yt": "", "site": ""}}, {"id": "kryltsova", "name": "Екатерина Крыльцова", "role": "художник по гриму", "photo": "assets/teachers/kryltsova.jpg", "bio": "Художник по гриму с более чем 30-летним стажем. Начала карьеру на Свердловской киностудии в 1991 году, работала с режиссёром Ярополком Лапшиным («Любовь по заказу», «Уснувший пассажир»).\nВ фильмографии — «Мафия: Игра на выживание», «Тайна горы мертвецов. Перевал Дятлова», «Картонная пристань», «Гриша Субботин», шоу «Уральские пельмени», а также клипы групп «Чайф», «Смысловые галлюцинации», Mr. Credo и Александра Новикова.", "socials": {"tg": "", "vk": "", "yt": "", "site": ""}}], "courses": [{"id": "c1", "cat": "post", "level": "Базовый", "date": "2027-01-12", "time": "", "title": "Постпродакшн и разбор киноляпов", "teacher": "denis", "note": "", "summary": "Практический разбор постпродакшна на примере известных фильмов: анализируем монтаж, склейки, цветокоррекцию и компьютерную графику, а также учимся находить технические ошибки и избегать их на съёмках и сборке кадра.", "program": ["Монтаж и склейки: разбор на примерах известных фильмов", "Цветокоррекция", "Компьютерная графика в кадре", "Технические ошибки: как находить их и избегать на съёмках и сборке кадра"], "image": "assets/courses/postprod.jpg"}, {"id": "c2", "cat": "art", "level": "Продвинутый", "date": "2027-01-19", "time": "", "title": "ИИ в кино: от идеи до релиза. И что делать потом?", "teacher": "anatoly", "note": "", "summary": "Не обзор промптов, а полный путь современного видеомейкера с нейросетями: от доработки идеи, сценария и раскадровки до съёмок, графики, фестивального продвижения, монетизации и запуска следующих проектов.", "program": ["Доработка идеи и сценария", "Раскадровка", "Съёмки и графика", "Фестивальное продвижение", "Монетизация и запуск следующих проектов"], "image": "assets/courses/ai-kino.jpg"}, {"id": "c3", "cat": "post", "level": "Мастер-класс", "date": "2027-01-24", "time": "", "title": "Светоэффекты и работа со светом", "teacher": "denis", "note": "", "summary": "Ставим киношный свет, работаем с цветом и атмосферой кадра и добавляем световые эффекты.", "program": ["Схемы света: от одного прибора до сцены", "Цвет и контраст в кадре", "Дым, лучи и блики в постпродакшне", "Практика: драматичный портрет"], "image": "assets/courses/svet.jpg"}, {"id": "c9", "cat": "art", "level": "Мастер-класс", "date": "2027-03-01", "time": "", "title": "Рисование: скетчинг и сториборды", "teacher": "olesya", "note": "", "summary": "Скетчинг, концепт-арт, раскадровки и работа с композицией.", "program": ["Быстрый скетч и силуэт", "Композиция кадра", "Раскадровка сцены", "Концепт-арт персонажа и локации"], "image": "assets/courses/risovanie.jpg"}, {"id": "c10", "cat": "film", "level": "Базовый", "date": "2027-03-16", "time": "", "title": "От рассказа к сценарию", "teacher": "kissel", "note": "", "summary": "Превращаем прозу в экранную историю: учимся отбирать главное, строить сцены и диалоги, редактировать текст и оформлять заявку для сценарных конкурсов.", "program": ["Рассказ как основа: что переносится на экран, а что нет", "Сцена, герой и диалог вместо авторских описаний", "Редактура текста: взгляд редактора и продюсера", "Логлайн, синопсис и заявка для конкурсов и питчей", "Проект: сценарная заявка по собственному рассказу"], "image": "assets/courses/rasskaz.jpg"}, {"id": "c11", "cat": "film", "level": "Базовый", "date": "2027-03-23", "time": "", "image": "assets/courses/art-dept.jpg", "title": "Арт-департамент: грим, костюм и реквизит", "teacher": "kryltsova", "note": "", "summary": "Как создаётся визуальный образ героя: разбираем работу арт-департамента на съёмочной площадке — грим, костюм и реквизит.", "program": ["Образ героя: от эскиза до кадра", "Грим: от базового до характерного", "Костюм: материалы, цвет, фактура", "Реквизит и работа с деталями", "Практика: собираем образ персонажа"]}], "works": []};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=p=>p+Math.random().toString(36).slice(2,8);
+const ok=j=>!!j&&Array.isArray(j.courses)&&Array.isArray(j.teachers)&&Array.isArray(j.cats);
+let S,view='teachers',pend=null;
+function norm(){S.tabs=Object.assign({about:'О курсе',week:'Ближайшие курсы'},S.tabs||{});S.works=Array.isArray(S.works)?S.works:[];
+ S.teachers.forEach(t=>{t.socials=Object.assign({tg:'',vk:'',yt:'',site:''},t.socials||{});['name','role','bio','photo'].forEach(k=>t[k]=t[k]||'')});
+ S.courses.forEach(c=>{c.program=Array.isArray(c.program)?c.program:[];['title','level','date','time','teacher','note','summary','cat','image'].forEach(k=>c[k]=c[k]||'')});
+ S.works.forEach(w=>{['id','title','text','image'].forEach(k=>w[k]=w[k]||'');if(!w.id)w.id=uid('w')})}
+async function load(){
+ try{const o=localStorage.getItem(KEY);if(o){const p=JSON.parse(o);if(ok(p)){S=p;norm();return 'Загружен черновик из этого браузера'}}}catch(e){}
+ try{const r=await fetch('school-data.json',{cache:'no-store'});if(r.ok){const p=await r.json();if(ok(p)){S=p;norm();return 'Загружена опубликованная версия (school-data.json)'}}}catch(e){}
+ S=JSON.parse(JSON.stringify(DEF));norm();return 'Загружены данные по умолчанию'}
+const msg=t=>$('st').textContent=t;
+function save(){try{const j=JSON.stringify(S);localStorage.setItem(KEY,j);const mb=(j.length/1048576).toFixed(1);msg('Черновик сохранён в этом браузере ('+mb+' МБ) · на сайте он виден только вам')}catch(e){msg('Память браузера заполнена: скачайте пакет и сбросьте черновик (вкладка «Публикация»)')}}
+function setPath(p,v){const k=p.split('.');let o=S;for(let i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v}
+const f=(label,path,val,o={})=>`<label class="f ${o.w?'w':''}"><span>${label}</span>${o.area?`<textarea data-p="${path}" ${o.lines?'data-k="lines"':''} rows="${o.rows||3}">${esc(val)}</textarea>`:`<input type="${o.type||'text'}" data-p="${path}" value="${esc(val)}"${o.ph?` placeholder="${esc(o.ph)}"`:''}>`}</label>`;
+const sel=(label,path,val,opts,o={})=>`<label class="f ${o.w?'w':''}"><span>${label}</span><select data-p="${path}">${opts.map(x=>`<option value="${esc(x.v)}"${x.v===val?' selected':''}>${esc(x.n)}</option>`).join('')}</select></label>`;
+const imgField=(label,path,val,kind)=>`<div class="f w"><span>${label}</span><div class="imgf"><div class="thumb ${kind}">${val?`<img src="${esc(val)}" alt="">`:'нет фото'}</div><div class="imga"><div class="r"><button type="button" class="pri" data-act="up" data-p="${path}" data-kind="${kind}">${val?'Заменить фото':'Загрузить фото'}</button>${val?`<button type="button" class="danger" data-act="rmimg" data-p="${path}">Убрать</button>`:''}</div>${/^data:/.test(val)?'<small>Фото загружено в админке и войдёт в пакет для публикации.</small>':`<input type="text" data-p="${path}" value="${esc(val)}" placeholder="или путь / ссылка: assets/courses/name.jpg">`}</div></div></div>`;
+const tOpts=()=>S.teachers.map(t=>({v:t.id,n:t.name||'(без имени)'}));
+const used=id=>S.courses.filter(c=>c.teacher===id).length;
+
+function vTeachers(){const o=tOpts().map(x=>`<option value="${esc(x.v)}">${esc(x.n)}</option>`).join('');
+ return (S.teachers.length>1?`<section class="box"><h3>Заменить преподавателя</h3><p class="hint">Все курсы выбранного преподавателя перейдут к новому: на сайте обновятся карточки, окна курсов и расписание в профилях.</p><div class="row"><label class="f"><span>Кого заменяем</span><select id="rpA">${o}</select></label><label class="f"><span>Кем заменяем</span><select id="rpB">${o}</select></label></div><label class="chk"><input type="checkbox" id="rpDel"> Удалить прежнего преподавателя из списка</label><button class="pri" data-act="replace">Заменить</button></section>`:'')
+ +S.teachers.map((t,i)=>`<section class="box"><div class="bh"><h3>${esc(t.name||'Новый преподаватель')}</h3><span class="hint" style="margin:0">курсов: ${used(t.id)}</span><button class="danger" data-act="delT" data-i="${i}">Удалить</button></div><div class="grid">${f('Имя','teachers.'+i+'.name',t.name)}${f('Специализация','teachers.'+i+'.role',t.role)}${imgField('Фото преподавателя (квадратное, лицо ближе к верху)','teachers.'+i+'.photo',t.photo,'face')}${f('О преподавателе (кратко: опыт, проекты; абзацы через Enter)','teachers.'+i+'.bio',t.bio,{area:1,w:1,rows:5})}${f('Telegram','teachers.'+i+'.socials.tg',t.socials.tg,{ph:'@username или ссылка'})}${f('ВКонтакте','teachers.'+i+'.socials.vk',t.socials.vk,{ph:'username или ссылка'})}${f('YouTube','teachers.'+i+'.socials.yt',t.socials.yt,{ph:'ссылка на канал'})}${f('Сайт','teachers.'+i+'.socials.site',t.socials.site,{ph:'ссылка'})}</div></section>`).join('')
+ +`<button class="pri" data-act="addT">+ Добавить преподавателя</button>`}
+function vCourses(){const co=S.cats.map(c=>({v:c.k,n:c.n})),to=[{v:'',n:'— не назначен —'}].concat(tOpts());
+ return `<div class="tools"><button class="pri" data-act="addC">+ Добавить курс</button><button data-act="sortC">Отсортировать по дате</button></div>`
+ +S.courses.map((c,i)=>`<section class="box"><div class="bh"><h3>${esc(c.title||'Новый курс')}</h3><button data-act="dupC" data-i="${i}">Дублировать</button><button class="danger" data-act="delC" data-i="${i}">Удалить</button></div><div class="grid">${f('Название','courses.'+i+'.title',c.title,{w:1})}${sel('Направление','courses.'+i+'.cat',c.cat,co)}${f('Уровень / формат','courses.'+i+'.level',c.level,{ph:'Базовый, Продвинутый, Мастер-класс'})}${f('Дата старта','courses.'+i+'.date',c.date,{type:'date'})}${f('Время (необязательно)','courses.'+i+'.time',c.time,{ph:'19:00'})}${sel('Преподаватель','courses.'+i+'.teacher',c.teacher,to)}${f('Подпись, если преподаватель не выбран','courses.'+i+'.note',c.note,{ph:'Преподаватель уточняется'})}${imgField('Фото курса (для карточки, горизонтальное)','courses.'+i+'.image',c.image,'wide')}${f('Краткое описание','courses.'+i+'.summary',c.summary,{area:1,w:1})}${f('Программа (один пункт на строку)','courses.'+i+'.program',c.program.join('\n'),{area:1,w:1,rows:5,lines:1})}</div></section>`).join('')}
+function vWorks(){return `<p class="hint">Раздел «Работы и кейсы студентов» на сайте появляется, когда здесь есть хотя бы одна работа. Пока работ нет, раздел и ссылки на него скрыты.</p>`+S.works.map((w,i)=>`<section class="box"><div class="bh"><h3>${esc(w.title||'Новая работа')}</h3><button data-act="upW" data-i="${i}" ${i?'':'disabled'}>↑</button><button data-act="dnW" data-i="${i}" ${i<S.works.length-1?'':'disabled'}>↓</button><button class="danger" data-act="delW" data-i="${i}">Удалить</button></div><div class="grid">${f('Название работы','works.'+i+'.title',w.title,{w:1})}${f('Описание (необязательно)','works.'+i+'.text',w.text,{area:1,w:1,rows:2})}${imgField('Фото работы','works.'+i+'.image',w.image,'wide')}</div></section>`).join('')+`<button class="pri" data-act="addW">+ Добавить работу</button>`}
+function vTabs(){return `<section class="box"><h3>Направления (фильтр над карточками)</h3><p class="hint">Порядок и названия кнопок-фильтров на странице курсов. «Все направления» добавляется автоматически.</p>`
+ +S.cats.map((c,i)=>`<div class="row" style="grid-template-columns:1fr auto;align-items:end">${f('Название','cats.'+i+'.n',c.n)}<button class="danger" data-act="delK" data-i="${i}">Удалить</button></div>`).join('')+`<button data-act="addK">+ Добавить направление</button></section>
+<section class="box"><h3>Вкладки в окне курса</h3><p class="hint">Названия вкладок, которые видит посетитель после нажатия «Подробнее».</p><div class="grid">${f('Первая вкладка','tabs.about',S.tabs.about)}${f('Вкладка с расписанием недели','tabs.week',S.tabs.week)}</div></section>`}
+function vPublish(){return `<section class="box"><h3>Как опубликовать изменения</h3><ol><li>Внесите правки в разделах выше. Они сохраняются автоматически как <b>черновик в этом браузере</b>: открыв сайт в этом же браузере, вы увидите предпросмотр (с плашкой «Предпросмотр»).</li><li>Нажмите <b>«Скачать пакет для публикации»</b> вверху страницы. Если вы загружали фото, скачается архив <code>school-data.zip</code>, иначе только <code>school-data.json</code>.</li><li>Распакуйте архив. В нём файл <code>school-data.json</code> и папка <code>assets</code> с вашими фото.</li><li>В репозитории школы на GitHub нажмите <b>Add file → Upload files</b>, перетащите <code>school-data.json</code> и папку <code>assets</code>, затем <b>Commit changes</b>.</li><li>Через 1–2 минуты сайт обновится для всех посетителей (на своём устройстве нажмите Ctrl+F5).</li></ol><p class="hint">Эта страница сама ничего не публикует: изменить боевой сайт может только тот, у кого есть доступ к репозиторию. Поэтому отдельный пароль здесь не нужен.</p></section>
+<section class="box"><h3>Черновик и файл данных</h3><div class="tools"><button data-act="imp">Загрузить school-data.json из файла</button><button class="danger" data-act="reset">Сбросить черновик (вернуть опубликованную версию)</button></div></section>`}
+const V={teachers:['Преподаватели',vTeachers],courses:['Курсы',vCourses],works:['Работы',vWorks],tabs:['Вкладки',vTabs],publish:['Публикация',vPublish]};
+function render(){$('tabs').innerHTML=Object.entries(V).map(([k,[n]])=>`<button class="${k===view?'on':''}" data-v="${k}">${n}</button>`).join('');$('app').innerHTML=V[view][1]();}
+
+/* загрузка фото: сжатие в браузере */
+function procImg(file,kind){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),im=new Image();
+ im.onload=()=>{URL.revokeObjectURL(url);let sw=im.naturalWidth,sh=im.naturalHeight,sx=0,sy=0,dw,dh;
+  if(kind==='face'){const s=Math.min(sw,sh);sx=(sw-s)/2;sy=(sh-s)*0.15;sw=s;sh=s;dw=dh=Math.min(480,s)}
+  else{const k=Math.min(1,1000/sw);dw=Math.round(sw*k);dh=Math.round(sh*k)}
+  const c=document.createElement('canvas');c.width=dw;c.height=dh;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,dw,dh);x.drawImage(im,sx,sy,sw,sh,0,0,dw,dh);
+  res(c.toDataURL('image/jpeg',kind==='face'?.88:.82))};
+ im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('bad'))};im.src=url})}
+
+/* пакет для публикации: zip без сжатия (jpeg уже сжаты) */
+const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc=b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=crcT[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zip(files){const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+ for(const f of files){const nm=enc.encode(f.name),c=crc(f.data),sz=f.data.length;
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(12,0x21,true);lh.setUint32(14,c,true);lh.setUint32(18,sz,true);lh.setUint32(22,sz,true);lh.setUint16(26,nm.length,true);
+  parts.push(new Uint8Array(lh.buffer),nm,f.data);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(14,0x21,true);ch.setUint32(16,c,true);ch.setUint32(20,sz,true);ch.setUint32(24,sz,true);ch.setUint16(28,nm.length,true);ch.setUint32(42,off,true);
+  cd.push(new Uint8Array(ch.buffer),nm);off+=30+nm.length+sz}
+ const cds=cd.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cds,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:'application/zip'})}
+const b64b=d=>{const s=atob(d.split(',')[1]),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return a};
+const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i+=7){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(16).padStart(8,'0')};
+function build(){const c=JSON.parse(JSON.stringify(S));c.version=2;const tr=s=>String(s||'').trim();
+ c.cats.forEach(x=>{x.n=tr(x.n)});
+ c.teachers.forEach(t=>{['name','role','bio','photo'].forEach(k=>t[k]=k==='photo'?t[k]:tr(t[k]));Object.keys(t.socials).forEach(k=>t.socials[k]=tr(t.socials[k]))});
+ c.courses.forEach(x=>{['title','level','date','time','note','summary'].forEach(k=>x[k]=tr(x[k]));x.program=x.program.map(tr).filter(Boolean)});
+ c.works.forEach(w=>{w.title=tr(w.title);w.text=tr(w.text)});return c}
+function validate(c){const e=[];c.courses.forEach((x,i)=>{if(!x.title)e.push('Курс №'+(i+1)+': нет названия');if(!/^\d{4}-\d{2}-\d{2}$/.test(x.date))e.push('Курс «'+(x.title||'№'+(i+1))+'»: не указана дата');if(!c.cats.some(k=>k.k===x.cat))e.push('Курс «'+x.title+'»: не выбрано направление')});c.teachers.forEach((t,i)=>{if(!t.name)e.push('Преподаватель №'+(i+1)+': нет имени')});c.works.forEach((w,i)=>{if(!w.title)e.push('Работа №'+(i+1)+': нет названия')});return e}
+function pack(c){const files=[];const conv=(o,k,kind,id)=>{const v=o[k];if(/^data:image\//.test(v)){const name='assets/uploads/'+kind+'-'+String(id).replace(/[^a-z0-9-]/gi,'')+'-'+fnv(v)+'.jpg';files.push({name,data:b64b(v)});o[k]=name}};
+ c.teachers.forEach(t=>conv(t,'photo','teacher',t.id));c.courses.forEach(x=>conv(x,'image','course',x.id));c.works.forEach(w=>conv(w,'image','work',w.id));
+ const json=new TextEncoder().encode(JSON.stringify(c,null,1));
+ return files.length?{blob:zip([{name:'school-data.json',data:json}].concat(files)),name:'school-data.zip',n:files.length}:{blob:new Blob([json],{type:'application/json'}),name:'school-data.json',n:0}}
+
+document.addEventListener('input',e=>{const el=e.target.closest('[data-p]');if(!el||el.tagName==='BUTTON')return;setPath(el.dataset.p,el.dataset.k==='lines'?el.value.split('\n'):el.value);save()});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-v],[data-act]');if(!el)return;
+ if(el.dataset.v){view=el.dataset.v;render();return}
+ const a=el.dataset.act,i=Number(el.dataset.i);
+ if(a==='up'){pend={p:el.dataset.p,k:el.dataset.kind};$('imgin').click();return}
+ else if(a==='rmimg'){setPath(el.dataset.p,'')}
+ else if(a==='addT'){S.teachers.push({id:uid('p'),name:'',role:'',bio:'',photo:'',socials:{tg:'',vk:'',yt:'',site:''}})}
+ else if(a==='delT'){const t=S.teachers[i],n=used(t.id);if(!confirm('Удалить преподавателя «'+(t.name||'без имени')+'»?'+(n?'\nУ '+n+' курс(ов) преподаватель станет «не назначен».':'')))return;S.courses.forEach(c=>{if(c.teacher===t.id){c.teacher='';c.note=c.note||'Преподаватель уточняется'}});S.teachers.splice(i,1)}
+ else if(a==='replace'){const A=$('rpA').value,B=$('rpB').value;if(!A||!B||A===B){alert('Выберите двух разных преподавателей.');return}const ta=S.teachers.find(t=>t.id===A),tb=S.teachers.find(t=>t.id===B);if(!confirm('Передать все курсы ('+used(A)+') от «'+ta.name+'» к «'+tb.name+'»?'))return;S.courses.forEach(c=>{if(c.teacher===A)c.teacher=B});if($('rpDel').checked)S.teachers=S.teachers.filter(t=>t.id!==A)}
+ else if(a==='addC'){S.courses.push({id:uid('c'),cat:(S.cats[0]||{}).k||'',level:'',date:'',time:'',title:'',teacher:'',note:'',summary:'',program:[],image:''})}
+ else if(a==='dupC'){const c=JSON.parse(JSON.stringify(S.courses[i]));c.id=uid('c');c.title+=' (копия)';S.courses.splice(i+1,0,c)}
+ else if(a==='delC'){if(!confirm('Удалить курс «'+(S.courses[i].title||'без названия')+'»?'))return;S.courses.splice(i,1)}
+ else if(a==='sortC'){S.courses.sort((x,y)=>(x.date||'9').localeCompare(y.date||'9'))}
+ else if(a==='addW'){S.works.push({id:uid('w'),title:'',text:'',image:''})}
+ else if(a==='delW'){if(!confirm('Удалить работу «'+(S.works[i].title||'без названия')+'»?'))return;S.works.splice(i,1)}
+ else if(a==='upW'&&i>0){[S.works[i-1],S.works[i]]=[S.works[i],S.works[i-1]]}
+ else if(a==='dnW'&&i<S.works.length-1){[S.works[i+1],S.works[i]]=[S.works[i],S.works[i+1]]}
+ else if(a==='addK'){S.cats.push({k:uid('k'),n:'Новое направление'})}
+ else if(a==='delK'){const k=S.cats[i],n=S.courses.filter(c=>c.cat===k.k).length;if(n){alert('Нельзя удалить: в направлении «'+k.n+'» есть курсы ('+n+'). Сначала перенесите их в другое направление.');return}S.cats.splice(i,1)}
+ else if(a==='imp'){$('imp').click();return}
+ else if(a==='reset'){if(!confirm('Удалить черновик из этого браузера и вернуть опубликованную версию?'))return;try{localStorage.removeItem(KEY)}catch(x){}location.reload();return}
+ save();render()});
+$('imgin').onchange=async e=>{const fl=e.target.files[0];e.target.value='';if(!fl||!pend)return;const p=pend;pend=null;
+ try{setPath(p.p,await procImg(fl,p.k));save();render()}catch(x){alert('Не удалось прочитать фото. Подойдут файлы JPG, PNG или WebP.')}};
+$('dl').onclick=()=>{const c=build(),er=validate(c);if(er.length&&!confirm('Есть незаполненные поля:\n\n'+er.join('\n')+'\n\nВсё равно скачать?'))return;const r=pack(c),u=URL.createObjectURL(r.blob),a=document.createElement('a');a.href=u;a.download=r.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);msg(r.n?'Скачан '+r.name+' (фото: '+r.n+'). Распакуйте и загрузите в репозиторий.':'Скачан school-data.json. Загрузите его в репозиторий.')};
+$('imp').onchange=async e=>{const fl=e.target.files[0];if(!fl)return;try{const j=JSON.parse(await fl.text());if(!ok(j))throw 0;S=j;norm();save();render();msg('Файл загружен как черновик')}catch(x){alert('Не удалось прочитать файл: нужен school-data.json с полями cats, teachers и courses.')}e.target.value=''};
+load().then(m=>{msg(m);render()});
+</script>
+</body>
+</html>
